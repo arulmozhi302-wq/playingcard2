@@ -1,0 +1,94 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  width: 100%;
+  padding: 15px;
+  background: #4f46e5;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header button {
+  border-radius: 5px;
+  background: #ffce00;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffd633;
+    transform: translateY(-2px);
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 30px;
+  width: 90%;
+  max-width: 350px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;  
+  padding: 65px;
+}
+
+.card.flip {
+  transform: rotateY(180deg);
+}
+
+.card .front,
+.card .back {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  backface-visibility: hidden;
+}
+
+.card .front {
+  background: #6366f1;
+  color: #fff;
+}
+
+.card .back {
+  background: #e5e7eb;
+  transform: rotateY(180deg);
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .game-board {
+    grid-template-columns: repeat(2, 1fr); 
+    margin: 25px;
+    width: 85%;
+}
+}
